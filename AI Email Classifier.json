@@ -1,0 +1,62 @@
+{
+  "name": "AI Email Classifier",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "test-webhook",
+        "options": {}
+      },
+      "id": "ac5d274b-17d3-421d-b3f0-81120820a739",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        320,
+        272
+      ],
+      "webhookDescription": {
+        "httpMethod": "POST",
+        "responseMode": "onReceived"
+      },
+      "webhookId": "159756c0-9659-47ed-b7e8-b7234b550a74"
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{ json: { message: 'Webhook received!', data: $json } }];"
+      },
+      "id": "cab9f0ec-9081-4ed1-b88d-f258b7344f25",
+      "name": "Function",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        576,
+        272
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Function",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "966abc8e-9d77-43e8-9d4d-048e6697ca02",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8aa733c3985e51b7dc071f03d0aaf0acd3ffb86eaaf6745bbd493862f2707df1"
+  },
+  "id": "DZGXachmOO4QkoNA",
+  "tags": []
+}
